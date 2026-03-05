@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Build smarter with {{ COMPANY_NAME }}</h1>
+  <p>We help teams move faster with modern cloud, data, and AI platforms.</p>
+  <a class="btn" href="{{ url_for('services') }}">Explore Services</a>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Outcome-Driven</h3>
+    <p>We measure success by shipped features and business value—not vanity metrics.</p>
+  </div>
+  <div class="card">
+    <h3>Secure by Design</h3>
+    <p>Security, privacy, and compliance are built in from day zero.</p>
+  </div>
+  <div class="card">
+    <h3>Future-Ready</h3>
+    <p>Our architectures are scalable, reliable, and cost-aware.</p>
+  </div>
+</section>
+{% endblock %}

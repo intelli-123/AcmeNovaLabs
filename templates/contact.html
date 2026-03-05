@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Contact</h1>
+<p>Have a project in mind? Let’s talk.</p>
+
+<form class="form" method="post" action="{{ url_for('contact') }}">
+  <label>
+    Name
+    <input type="text" name="name" placeholder="Jane Doe" required/>
+  </label>
+
+  <label>
+    Email
+    <input type="email" name="email" placeholder="jane@example.com" required/>
+  </label>
+
+  <label>
+    Message
+    <textarea name="message" rows="5" placeholder="Tell us about your goals..." required></textarea>
+  </label>
+
+  <button class="btn" type="submit">Send</button>
+</form>
+{% endblock %}
