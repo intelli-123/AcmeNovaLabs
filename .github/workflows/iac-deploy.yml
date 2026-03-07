@@ -1,14 +1,11 @@
 name: IaC Deploy
 
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Target environment'
-        required: false
-        default: 'dev'
+  pull_request:
+    types: [ closed ]
+    branches: [ master ]
+
 
 permissions:
   contents: read
