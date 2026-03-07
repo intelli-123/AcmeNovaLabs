@@ -18,11 +18,6 @@ resource "google_cloud_run_v2_service" "app" {
       }
 
       env {
-        name  = "PORT"
-        value = "5000"
-      }
-
-      env {
         name  = "SECRET_KEY"
         value = var.secret_key
       }
