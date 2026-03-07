@@ -14,44 +14,15 @@ provider "google" {
   region  = var.region
 }
 
-# Bootstrap: GCS bucket for Terraform remote state — US multi-region
-resource "google_storage_bucket" "tf_state" {
-  project                     = var.project_id
-  name                        = "tfstate-${var.suffix}-${var.environment}"
-  location                    = "US"
-  force_destroy               = false
-  uniform_bucket_level_access = true
-
-  versioning {
-    enabled = true
-  }
-
-  lifecycle_rule {
-    action {
-      type = "Delete"
-    }
-    condition {
-      num_newer_versions = 10
-    }
-  }
-}
-
-module "iam" {
-  source      = "../../modules/iam"
-  project_id  = var.project_id
-  suffix      = var.suffix
-  environment = var.environment
-}
+# Note: GCS state bucket (tfstate-acmenovalabs-dev, location=US) is created
+# by a gcloud pre-step in the GitHub Actions workflow to avoid bootstrap circular dependency.
 
 module "compute" {
-  source                = "../../modules/compute"
-  project_id            = var.project_id
-  region                = var.region
-  suffix                = var.suffix
-  environment           = var.environment
-  image                 = var.image
-  service_account_email = module.iam.service_account_email
-  secret_key            = var.secret_key
-
-  depends_on = [module.iam]
+  source      = "../../modules/compute"
+  project_id  = var.project_id
+  region      = var.region
+  suffix      = var.suffix
+  environment = var.environment
+  image       = var.image
+  secret_key  = var.secret_key
 }

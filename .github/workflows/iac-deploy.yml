@@ -104,6 +104,25 @@ jobs:
       - name: Export GCP credentials for Terraform
         run: echo "GOOGLE_OAUTH_ACCESS_TOKEN=${{ steps.auth.outputs.access_token }}" >> $GITHUB_ENV
 
+      - name: Setup gcloud
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          version: '>= 466.0.0'
+
+      - name: Ensure GCS state bucket exists (location=US)
+        run: |
+          BUCKET="tfstate-acmenovalabs-dev"
+          if ! gcloud storage buckets describe "gs://${BUCKET}" --project="${{ env.GCP_PROJECT_ID }}" &>/dev/null; then
+            gcloud storage buckets create "gs://${BUCKET}" \
+              --project="${{ env.GCP_PROJECT_ID }}" \
+              --location=US \
+              --uniform-bucket-level-access
+            gcloud storage buckets update "gs://${BUCKET}" --versioning
+            echo "Bucket ${BUCKET} created in US."
+          else
+            echo "Bucket ${BUCKET} already exists."
+          fi
+
       - name: Terraform Init
         working-directory: ${{ env.WORKING_DIR }}
         run: terraform init -input=false

@@ -23,11 +23,6 @@ variable "image" {
   type        = string
 }
 
-variable "service_account_email" {
-  description = "Service account email for the Cloud Run service"
-  type        = string
-}
-
 variable "secret_key" {
   description = "Flask SECRET_KEY"
   type        = string
